@@ -1,0 +1,44 @@
+我正在研究 Vite 原始碼與架構，想透過做一個 簡化版的 mini-vite（TypeScript 實作） 來理解核心概念。
+請你記住以下背景，並在後續協助我延伸：
+
+我已經有一個簡化版骨架：
+
+Dev server (Node HTTP + WS)
+
+Plugin 流水線（resolveId / load / transform / transformIndexHtml / configureServer / handleHotUpdate）
+
+Module graph（記錄 import → importers，用於 HMR）
+
+HMR：檔案變更 → 找 importers → WS 推送 → 瀏覽器端用簡單 client 重新 import
+
+CSS 插件：把 .css 轉成 JS，注入 <style>
+
+HTML 插件：自動在 index.html 注入 HMR client
+
+我知道這和真實的 Vite 相比差異很大（少了預打包、完整 HMR API、CSS Modules、Source Map、Rollup build 整合、錯誤覆蓋層…），但這個玩具版幫我抓住了核心脈絡。
+
+我的目標：
+
+用這個 mini 版理解 Vite 架構
+
+再逐步靠近真實 Vite，例如：
+
+支援裸模組解析與預打包（esbuild）
+
+正式的 import.meta.hot API
+
+加強 CSS/HTML pipeline
+
+插件容器更完整（上下文、hook 次序）
+
+接上 Rollup 做最小 build
+
+請你在後續協助中，能：
+
+對比「mini-vite」和真 Vite 的架構差異
+
+提供逐步擴充建議（例如先做裸模組預打包，再做 HMR API）
+
+若我指定要看 Vite 原碼某部分，幫我指路到 packages/vite/src/node/ 的對應檔案與呼叫鏈
+
+如果我想動手加功能，可以幫我寫對應的 TypeScript 草稿程式碼

@@ -1,0 +1,9 @@
+:root {
+  --brand: #5c7cfa;
+}
+body {
+  font-family: system-ui, sans-serif;
+}
+h1 {
+  color: var(--brand);
+}
